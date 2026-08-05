@@ -1,0 +1,73 @@
+{
+  "app": {
+    "title": "Win Predict AI"
+  },
+  "team": {
+    "preview": "Anteprima",
+    "details": "Dettagli",
+    "others": "Altri ({{count}})",
+    "season": "Stagione",
+    "daysUntilStart_one": "tra {{count}} giorno",
+    "daysUntilStart_other": "tra {{count}} giorni",
+    "daysUntilEnd_one": "manca {{count}} giorno",
+    "daysUntilEnd_other": "mancano {{count}} giorni",
+    "daysSinceStart_one": "in corso da {{count}} giorno",
+    "daysSinceStart_other": "in corso da {{count}} giorni",
+    "started": "Iniziato",
+    "ended": "Terminato",
+    "back": "Indietro",
+    "notFound": "Torneo non trovato"
+  },
+  "standings": {
+    "team": "Squadra",
+    "conf": "Conf",
+    "pos": "Pos",
+    "gp": "G",
+    "record": "V–P",
+    "pct": "PCT",
+    "winChance": "Chance",
+    "rankMovement": "Movimento in classifica"
+  },
+  "theme": {
+    "switchToLight": "Passa alla modalità chiara",
+    "switchToDark": "Passa alla modalità scura"
+  },
+  "language": {
+    "label": "Lingua"
+  },
+  "auth": {
+    "login": "Accedi"
+  },
+  "pin": {
+    "add": "Fissa torneo",
+    "remove": "Rimuovi fissaggio"
+  },
+  "sports": {
+    "all": "Tutti",
+    "football": "Calcio",
+    "basketball": "Pallacanestro",
+    "americanFootball": "Football americano",
+    "hockey": "Hockey",
+    "baseball": "Baseball",
+    "golf": "Golf",
+    "politics": "Politica",
+    "motorsport": "Motorsport"
+  },
+  "data": {
+    "loading": "Caricamento previsioni…",
+    "error": "Impossibile caricare i dati",
+    "partialError": "{{count}} tornei non sono stati caricati",
+    "retry": "Riprova"
+  },
+  "search": {
+    "placeholder": "Cerca…",
+    "clear": "Cancella ricerca",
+    "empty": "Nessun torneo trovato"
+  },
+  "sort": {
+    "label": "Ordina",
+    "popular": "Popolari",
+    "name": "Nome",
+    "endingSoon": "In scadenza"
+  }
+}

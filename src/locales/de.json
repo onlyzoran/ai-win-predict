@@ -1,0 +1,73 @@
+{
+  "app": {
+    "title": "Win Predict AI"
+  },
+  "team": {
+    "preview": "Vorschau",
+    "details": "Details",
+    "others": "Weitere ({{count}})",
+    "season": "Saison",
+    "daysUntilStart_one": "in {{count}} Tag",
+    "daysUntilStart_other": "in {{count}} Tagen",
+    "daysUntilEnd_one": "noch {{count}} Tag",
+    "daysUntilEnd_other": "noch {{count}} Tage",
+    "daysSinceStart_one": "läuft seit {{count}} Tag",
+    "daysSinceStart_other": "läuft seit {{count}} Tagen",
+    "started": "Gestartet",
+    "ended": "Beendet",
+    "back": "Zurück",
+    "notFound": "Turnier nicht gefunden"
+  },
+  "standings": {
+    "team": "Team",
+    "conf": "Conf",
+    "pos": "Pos",
+    "gp": "Sp",
+    "record": "S–N",
+    "pct": "PCT",
+    "winChance": "Chance",
+    "rankMovement": "Tabellenbewegung"
+  },
+  "theme": {
+    "switchToLight": "Zum hellen Modus wechseln",
+    "switchToDark": "Zum dunklen Modus wechseln"
+  },
+  "language": {
+    "label": "Sprache"
+  },
+  "auth": {
+    "login": "Anmelden"
+  },
+  "pin": {
+    "add": "Turnier anheften",
+    "remove": "Turnier lösen"
+  },
+  "sports": {
+    "all": "Alle",
+    "football": "Fußball",
+    "basketball": "Basketball",
+    "americanFootball": "American Football",
+    "hockey": "Hockey",
+    "baseball": "Baseball",
+    "golf": "Golf",
+    "politics": "Politik",
+    "motorsport": "Motorsport"
+  },
+  "data": {
+    "loading": "Prognosen werden geladen…",
+    "error": "Daten konnten nicht geladen werden",
+    "partialError": "{{count}} Turniere konnten nicht geladen werden",
+    "retry": "Erneut versuchen"
+  },
+  "search": {
+    "placeholder": "Suchen…",
+    "clear": "Suche löschen",
+    "empty": "Keine Turniere gefunden"
+  },
+  "sort": {
+    "label": "Sortierung",
+    "popular": "Beliebt",
+    "name": "Name",
+    "endingSoon": "Endet bald"
+  }
+}

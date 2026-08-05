@@ -1,0 +1,73 @@
+{
+  "app": {
+    "title": "Win Predict AI"
+  },
+  "team": {
+    "preview": "Обзор",
+    "details": "Подробнее",
+    "others": "Остальные ({{count}})",
+    "season": "Сезон",
+    "daysUntilStart_one": "через {{count}} день",
+    "daysUntilStart_other": "через {{count}} дня | через {{count}} дней",
+    "daysUntilEnd_one": "остался {{count}} день",
+    "daysUntilEnd_other": "осталось {{count}} дня | осталось {{count}} дней",
+    "daysSinceStart_one": "идёт {{count}} день",
+    "daysSinceStart_other": "идёт {{count}} дня | идёт {{count}} дней",
+    "started": "Начался",
+    "ended": "Завершён",
+    "back": "Назад",
+    "notFound": "Турнир не найден"
+  },
+  "standings": {
+    "team": "Команда",
+    "conf": "Конф",
+    "pos": "Поз",
+    "gp": "И",
+    "record": "В–П",
+    "pct": "PCT",
+    "winChance": "Шанс",
+    "rankMovement": "Движение в таблице"
+  },
+  "theme": {
+    "switchToLight": "Переключить на светлую тему",
+    "switchToDark": "Переключить на тёмную тему"
+  },
+  "language": {
+    "label": "Язык"
+  },
+  "auth": {
+    "login": "Войти"
+  },
+  "pin": {
+    "add": "Закрепить турнир",
+    "remove": "Открепить турнир"
+  },
+  "sports": {
+    "all": "Все",
+    "football": "Футбол",
+    "basketball": "Баскетбол",
+    "americanFootball": "Американский футбол",
+    "hockey": "Хоккей",
+    "baseball": "Бейсбол",
+    "golf": "Гольф",
+    "politics": "Политика",
+    "motorsport": "Мотоспорт"
+  },
+  "data": {
+    "loading": "Загрузка прогнозов…",
+    "error": "Не удалось загрузить данные",
+    "partialError": "{{count}} турниров не загрузились",
+    "retry": "Повторить"
+  },
+  "search": {
+    "placeholder": "Поиск…",
+    "clear": "Очистить поиск",
+    "empty": "Турниры не найдены"
+  },
+  "sort": {
+    "label": "Сортировка",
+    "popular": "Популярные",
+    "name": "По названию",
+    "endingSoon": "Скоро заканчиваются"
+  }
+}
