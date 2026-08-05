@@ -1,9 +1,12 @@
 import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { IconBallFootball } from '@/components/icons'
+import { StandingsRankChart } from '@/components/StandingsRankChart'
+import { WinProbabilityPieChart } from '@/components/WinProbabilityPieChart'
 import { Badge } from '@/components/ui/badge'
 import { Progress } from '@/components/ui/progress'
 import { Separator } from '@/components/ui/separator'
+import { useLeagueHistoryRanks } from '@/hooks/useLeagueHistoryRanks'
 import { getLocale } from '@/i18n'
 import { abbreviateGroup, formatRecord, formatWinPercent, hasWinsStandings } from '@/lib/standings'
 import { formatDate, formatPercent, formatSeason, getDaysSince, getDaysUntil } from '@/lib/utils'
@@ -34,11 +37,15 @@ export function TournamentDetails({
   icon: Icon = IconBallFootball,
   showChart = false,
   compact = false,
+  leagueId,
   pieChart,
   rankChart,
 }: TournamentDetailsProps) {
   const { t } = useTranslation()
   const locale = getLocale()
+
+  const historyLeagueId = showChart && !compact ? leagueId : undefined
+  const { series: rankSeries } = useLeagueHistoryRanks(historyLeagueId)
 
   const daysUntilStart = getDaysUntil(startDate)
   const daysUntilEnd = getDaysUntil(endDate)
@@ -55,6 +62,16 @@ export function TournamentDetails({
       startCountdownLabel = t('team.started')
     }
   }
+
+  const resolvedPieChart =
+    pieChart ??
+    (showChart ? (
+      <WinProbabilityPieChart teams={teams} className="md:sticky md:top-20" />
+    ) : null)
+
+  const resolvedRankChart =
+    rankChart ??
+    (rankSeries ? <StandingsRankChart series={rankSeries} className="mt-8 w-full" /> : null)
 
   return (
     <div className="w-full">
@@ -190,11 +207,11 @@ export function TournamentDetails({
             </div>
           )}
 
-          {showChart ? pieChart : null}
+          {resolvedPieChart}
         </div>
       </div>
 
-      {rankChart}
+      {resolvedRankChart}
     </div>
   )
 }

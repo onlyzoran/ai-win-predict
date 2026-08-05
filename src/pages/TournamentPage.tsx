@@ -1,20 +1,14 @@
 import { Link, useParams } from 'react-router'
 import { useTranslation } from 'react-i18next'
 import { IconArrowLeft } from '@/components/icons'
-import { StandingsRankChart } from '@/components/StandingsRankChart'
 import { TournamentDetails } from '@/components/TournamentDetails'
-import { WinProbabilityPieChart } from '@/components/WinProbabilityPieChart'
 import { Button } from '@/components/ui/button'
 import { useLeague } from '@/hooks/useLeague'
-import { useLeagueHistoryRanks } from '@/hooks/useLeagueHistoryRanks'
 
 export default function TournamentPage() {
   const { id = '' } = useParams<{ id: string }>()
   const { t } = useTranslation()
   const { league, isLoading, notFound, loadError } = useLeague(id)
-  const { series: rankSeries } = useLeagueHistoryRanks(
-    league && !isLoading && !loadError && !notFound ? league.id : undefined,
-  )
 
   return (
     <main className="mx-auto flex w-full flex-1 flex-col px-4 py-6 pt-20">
@@ -46,10 +40,6 @@ export default function TournamentPage() {
           icon={league.icon}
           leagueId={league.id}
           showChart
-          pieChart={<WinProbabilityPieChart teams={league.teams} className="md:sticky md:top-20" />}
-          rankChart={
-            rankSeries ? <StandingsRankChart series={rankSeries} className="mt-8 w-full" /> : null
-          }
         />
       ) : null}
     </main>
