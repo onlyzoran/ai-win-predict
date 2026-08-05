@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import { IconArrowsSort } from '@/components/icons'
+import { IconArrowsSort } from '@onlyzoran/ai-win-predict-icons'
 import { TournamentSearch } from '@/components/TournamentSearch'
 import { Button } from '@/components/ui/button'
 import {

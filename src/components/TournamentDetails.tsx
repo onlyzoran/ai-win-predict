@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
-import { IconBallFootball } from '@/components/icons'
+import { IconBallFootball } from '@onlyzoran/ai-win-predict-icons'
 import { StandingsRankChart } from '@/components/StandingsRankChart'
 import { WinProbabilityPieChart } from '@/components/WinProbabilityPieChart'
 import { Badge } from '@/components/ui/badge'

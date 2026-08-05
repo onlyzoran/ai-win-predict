@@ -1,6 +1,6 @@
 import { Link } from 'react-router'
 import { useTranslation } from 'react-i18next'
-import { IconBallFootball, IconPin, IconPinnedOff } from '@/components/icons'
+import { IconBallFootball, IconPin, IconPinnedOff } from '@onlyzoran/ai-win-predict-icons'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card'

@@ -1,6 +1,6 @@
 import { Link } from 'react-router'
 import { useTranslation } from 'react-i18next'
-import { IconBrandGithub, IconLogin, IconMoon, IconSun } from '@/components/icons'
+import { IconBrandGithub, IconLogin, IconMoon, IconSun } from '@onlyzoran/ai-win-predict-icons'
 import {
   DropdownMenu,
   DropdownMenuContent,

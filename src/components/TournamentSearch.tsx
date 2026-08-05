@@ -1,4 +1,4 @@
-import { IconSearch, IconX } from '@/components/icons'
+import { IconSearch, IconX } from '@onlyzoran/ai-win-predict-icons'
 import { cn } from '@/lib/utils'
 import { useTranslation } from 'react-i18next'
 

@@ -1,13 +1,7 @@
-import type { ComponentType } from 'react'
+import type { IconComponent, IconProps } from '@onlyzoran/ai-win-predict-icons'
 import type { Sport } from '@/types/sport'
 
-export interface IconProps {
-  size?: number | string
-  stroke?: number | string
-  className?: string
-}
-
-export type IconComponent = ComponentType<IconProps>
+export type { IconComponent, IconProps }
 
 export interface LeagueEntry {
   team: string

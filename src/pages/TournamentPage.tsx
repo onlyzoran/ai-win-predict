@@ -1,6 +1,6 @@
 import { Link, useParams } from 'react-router'
 import { useTranslation } from 'react-i18next'
-import { IconArrowLeft } from '@/components/icons'
+import { IconArrowLeft } from '@onlyzoran/ai-win-predict-icons'
 import { TournamentDetails } from '@/components/TournamentDetails'
 import { Button } from '@/components/ui/button'
 import { useLeague } from '@/hooks/useLeague'

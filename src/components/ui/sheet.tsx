@@ -1,6 +1,6 @@
 import * as React from 'react'
 import * as DialogPrimitive from '@radix-ui/react-dialog'
-import { IconX } from '@/components/icons'
+import { IconX } from '@onlyzoran/ai-win-predict-icons'
 import { cn } from '@/lib/utils'
 
 function Sheet({ ...props }: React.ComponentProps<typeof DialogPrimitive.Root>) {
