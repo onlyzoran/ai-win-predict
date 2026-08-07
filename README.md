@@ -9,7 +9,10 @@ npm install
 npm run dev
 ```
 
-Data is loaded from `VITE_DATA_BASE_URL` (shared with the Vue app via [win-predict-ai-data](https://github.com/onlyzoran/win-predict-ai-data)).
+Data sources:
+
+- **Manifest:** `VITE_LEAGUES_URL` (admin API, e.g. `http://202.71.15.138/api/leagues.json`)
+- **Predictions:** `VITE_DATA_BASE_URL` ([win-predict-ai-data](https://github.com/onlyzoran/win-predict-ai-data) on GitHub Pages)
 
 ## Build
 

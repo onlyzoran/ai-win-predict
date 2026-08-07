@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { LeagueEntry, LeagueManifest, LeagueSlot } from '@/types/league'
 import {
-  fetchJson,
+  fetchLeaguesManifest,
   fetchJsonWithRetry,
   fetchStandingsOptional,
   toLeague,
@@ -113,7 +113,7 @@ export function useLeagues() {
     let cancelled = false
     ;(async () => {
       try {
-        const nextConfigs = await fetchJson<LeagueManifest[]>('leagues.json')
+        const nextConfigs = await fetchLeaguesManifest<LeagueManifest[]>()
         if (cancelled) return
         setConfigs(nextConfigs)
         setSlots(nextConfigs.map(toSlot))
