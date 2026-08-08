@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="%BASE_URL%favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Win Predict AI</title>
+    <title>AI Win Predict</title>
     <script>
       (function () {
         try {
@@ -29,6 +29,7 @@
           var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches
           var isDark = preference === 'dark' || (preference !== 'light' && prefersDark)
           document.documentElement.classList.toggle('dark', isDark)
+          document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light')
         } catch (_) {}
       })()
     </script>

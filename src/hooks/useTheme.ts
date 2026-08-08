@@ -26,6 +26,8 @@ function resolveDark(preference: ColorScheme): boolean {
 
 function applyDark(isDark: boolean) {
   document.documentElement.classList.toggle('dark', isDark)
+  // Unovis dark tokens key off data-theme / dark-theme, not Tailwind's `.dark`
+  document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light')
 }
 
 export function useTheme() {

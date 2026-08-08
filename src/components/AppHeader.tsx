@@ -72,7 +72,7 @@ export function AppHeader() {
         </button>
         <span className="mx-1 h-5 w-px bg-border" aria-hidden="true" />
         <a
-          href="https://github.com/onlyzoran/win-predict-ai"
+          href="https://github.com/onlyzoran/ai-win-predict"
           target="_blank"
           rel="noreferrer"
           className="rounded-md p-2 text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"

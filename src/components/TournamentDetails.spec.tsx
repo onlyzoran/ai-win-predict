@@ -233,4 +233,74 @@ describe('TournamentDetails', () => {
     expect(screen.getByText('18%')).toBeInTheDocument()
     expect(screen.queryByText('.622')).not.toBeInTheDocument()
   })
+
+  it('renders playoff projection for MLB detail view with AL and NL teams', async () => {
+    renderDetails({
+      showChart: true,
+      title: 'MLB World Series',
+      teams: [
+        {
+          id: 'nyy',
+          name: 'New York Yankees',
+          winProbability: 12,
+          standings: {
+            group: 'American League',
+            wins: 64,
+            losses: 51,
+            winPercent: 0.557,
+          },
+        },
+        {
+          id: 'lad',
+          name: 'Los Angeles Dodgers',
+          winProbability: 31,
+          standings: {
+            group: 'National League',
+            wins: 69,
+            losses: 46,
+            winPercent: 0.6,
+          },
+        },
+      ],
+    })
+
+    expect(await screen.findByText('Playoff projection')).toBeInTheDocument()
+    expect(screen.getAllByText('World Series').length).toBeGreaterThan(0)
+    expect(screen.getAllByText('Projected champion').length).toBeGreaterThan(0)
+    expect(screen.getByText('Los Angeles Dodgers')).toBeInTheDocument()
+  })
+
+  it('does not render playoff projection in compact preview', () => {
+    renderDetails({
+      compact: true,
+      showChart: true,
+      title: 'MLB World Series',
+      teams: [
+        {
+          id: 'nyy',
+          name: 'New York Yankees',
+          winProbability: 12,
+          standings: {
+            group: 'American League',
+            wins: 64,
+            losses: 51,
+            winPercent: 0.557,
+          },
+        },
+        {
+          id: 'lad',
+          name: 'Los Angeles Dodgers',
+          winProbability: 31,
+          standings: {
+            group: 'National League',
+            wins: 69,
+            losses: 46,
+            winPercent: 0.6,
+          },
+        },
+      ],
+    })
+
+    expect(screen.queryByText('Playoff projection')).not.toBeInTheDocument()
+  })
 })

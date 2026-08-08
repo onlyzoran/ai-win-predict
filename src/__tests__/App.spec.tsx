@@ -86,7 +86,7 @@ describe('App', () => {
     vi.stubGlobal('fetch', vi.fn<() => Promise<unknown>>().mockResolvedValue(jsonResponse([])))
 
     renderApp()
-    await waitFor(() => expect(screen.getByText('Win Predict AI')).toBeInTheDocument())
+    await waitFor(() => expect(screen.getByText('AI Win Predict')).toBeInTheDocument())
   })
 
   it('loads leagues and renders tournament cards', async () => {

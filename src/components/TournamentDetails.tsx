@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { IconBallFootball } from '@onlyzoran/ai-win-predict-icons'
+import { MlbPlayoffBracket } from '@/components/MlbPlayoffBracket'
 import { StandingsRankChart } from '@/components/StandingsRankChart'
 import { WinProbabilityPieChart } from '@/components/WinProbabilityPieChart'
 import { Badge } from '@/components/ui/badge'
@@ -8,6 +9,7 @@ import { Progress } from '@/components/ui/progress'
 import { Separator } from '@/components/ui/separator'
 import { useLeagueHistoryRanks } from '@/hooks/useLeagueHistoryRanks'
 import { getLocale } from '@/i18n'
+import { canBuildMlbBracket } from '@/lib/mlbPlayoffBracket'
 import { abbreviateGroup, formatRecord, formatWinPercent, hasWinsStandings } from '@/lib/standings'
 import { formatDate, formatPercent, formatSeason, getDaysSince, getDaysUntil } from '@/lib/utils'
 import type { IconComponent, TeamProbability } from '@/types/league'
@@ -51,6 +53,7 @@ export function TournamentDetails({
   const daysUntilEnd = getDaysUntil(endDate)
   const daysSinceStart = getDaysSince(startDate)
   const showStandings = hasWinsStandings(teams)
+  const showPlayoffBracket = !compact && showChart && canBuildMlbBracket(teams)
 
   let startCountdownLabel: string | null = null
   if (daysUntilStart !== null) {
@@ -210,6 +213,8 @@ export function TournamentDetails({
           {resolvedPieChart}
         </div>
       </div>
+
+      {showPlayoffBracket ? <MlbPlayoffBracket teams={teams} className="mt-8 w-full" /> : null}
 
       {resolvedRankChart}
     </div>

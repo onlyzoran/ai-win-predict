@@ -199,7 +199,7 @@ export function StandingsRankChart({ series, className }: StandingsRankChartProp
         <div className="flex min-w-0 flex-1 flex-col gap-1.5">
           <div
             ref={plotEl}
-            className="aspect-auto h-[768px] w-full min-w-0"
+            className="aspect-auto h-[768px] w-full min-w-0 [&_[data-vis-xy-container]]:h-full [&_[data-vis-xy-container]]:w-full"
             style={
               {
                 '--vis-tooltip-padding': '0px',
@@ -208,11 +208,16 @@ export function StandingsRankChart({ series, className }: StandingsRankChartProp
                 '--vis-tooltip-text-color': 'none',
                 '--vis-tooltip-shadow-color': 'none',
                 '--vis-crosshair-circle-stroke-color': '#0000',
+                // Match Vue ChartContainer muted grid (Unovis defaults are too bright on dark)
+                '--vis-axis-grid-color': 'var(--border)',
+                '--vis-axis-tick-color': 'var(--border)',
+                '--vis-axis-grid-opacity': '1',
               } as React.CSSProperties
             }
           >
             <VisXYContainer
               data={flatPoints}
+              height={PLOT_HEIGHT_PX}
               yDomain={yDomain}
               autoMargin={false}
               margin={{
