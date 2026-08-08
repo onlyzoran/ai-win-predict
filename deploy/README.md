@@ -49,6 +49,7 @@ One pipeline run → one deploy, footer matches the GitHub Release. Manual re-de
 
 | Secret | Example |
 | --- | --- |
+| `NODE_AUTH_TOKEN` | GitHub PAT with `read:packages` (needed for `@onlyzoran/ai-win-predict-icons`; `GITHUB_TOKEN` cannot read packages from other repos) |
 | `VPS_HOST` | `202.71.15.138` |
 | `VPS_USER` | `root` (or your deploy user) |
 | `VPS_PATH` | `/var/www/ai-win-predict/dist` |
