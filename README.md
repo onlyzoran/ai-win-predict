@@ -21,4 +21,4 @@ npm run build
 npm run preview
 ```
 
-Deployed to GitHub Pages at `/ai-win-predict/`.
+Hosted on the VPS at `http://202.71.15.138/ai-win-predict/`. See [deploy/README.md](deploy/README.md) for Nginx, secrets, and the release pipeline.
