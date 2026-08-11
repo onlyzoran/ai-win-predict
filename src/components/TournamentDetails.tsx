@@ -12,7 +12,7 @@ import { getLocale } from '@/i18n'
 import { canBuildMlbBracket } from '@/lib/mlbPlayoffBracket'
 import { abbreviateGroup, formatRecord, formatWinPercent, hasWinsStandings } from '@/lib/standings'
 import { formatDate, formatPercent, formatSeason, getDaysSince, getDaysUntil } from '@/lib/utils'
-import type { IconComponent, TeamProbability } from '@/types/league'
+import type { IconComponent, TeamProbability, TournamentLayout } from '@/types/league'
 
 interface TournamentDetailsProps {
   title: string
@@ -25,6 +25,8 @@ interface TournamentDetailsProps {
   showChart?: boolean
   compact?: boolean
   leagueId?: string
+  layout?: TournamentLayout
+  contestPath?: string
   pieChart?: ReactNode
   rankChart?: ReactNode
 }
@@ -40,14 +42,19 @@ export function TournamentDetails({
   showChart = false,
   compact = false,
   leagueId,
+  layout = 'legacy',
+  contestPath,
   pieChart,
   rankChart,
 }: TournamentDetailsProps) {
   const { t } = useTranslation()
   const locale = getLocale()
 
-  const historyLeagueId = showChart && !compact ? leagueId : undefined
-  const { series: rankSeries } = useLeagueHistoryRanks(historyLeagueId)
+  const historySource =
+    showChart && !compact && leagueId
+      ? { id: leagueId, layout, contestPath }
+      : undefined
+  const { series: rankSeries } = useLeagueHistoryRanks(historySource)
 
   const daysUntilStart = getDaysUntil(startDate)
   const daysUntilEnd = getDaysUntil(endDate)

@@ -1,12 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import type { LeagueEntry, LeagueManifest, LeagueSlot } from '@/types/league'
-import {
-  fetchLeaguesManifest,
-  fetchJsonWithRetry,
-  fetchStandingsOptional,
-  toLeague,
-  toSlot,
-} from '@/lib/leagueData'
+import type { LeagueManifest, LeagueSlot } from '@/types/league'
+import { fetchLeaguesManifest, loadLeaguePayload, toLeague, toSlot } from '@/lib/leagueData'
 
 const INITIAL_BATCH_SIZE = 12
 
@@ -34,10 +28,7 @@ export function useLeagues() {
   isRetryingRef.current = isRetrying
 
   const loadLeague = useCallback(async (config: LeagueManifest) => {
-    const [entries, standings] = await Promise.all([
-      fetchJsonWithRetry<LeagueEntry[]>(config.file),
-      fetchStandingsOptional(config.id),
-    ])
+    const { entries, standings } = await loadLeaguePayload(config)
     setSlots((prev) =>
       prev.map((slot) =>
         slot.id === config.id ? { ...slot, league: toLeague(config, entries, standings) } : slot,

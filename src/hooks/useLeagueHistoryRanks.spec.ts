@@ -40,7 +40,7 @@ describe('useLeagueHistoryRanks', () => {
       }),
     )
 
-    const { result } = renderHook(() => useLeagueHistoryRanks('epl'))
+    const { result } = renderHook(() => useLeagueHistoryRanks({ id: 'epl' }))
     await waitFor(() => expect(result.current.isLoading).toBe(false))
 
     expect(result.current.error).toBeNull()
@@ -53,7 +53,7 @@ describe('useLeagueHistoryRanks', () => {
       vi.fn<(input: RequestInfo | URL) => Promise<unknown>>(async () => errorResponse(404)),
     )
 
-    const { result } = renderHook(() => useLeagueHistoryRanks('unknown'))
+    const { result } = renderHook(() => useLeagueHistoryRanks({ id: 'unknown' }))
     await waitFor(() => expect(result.current.isLoading).toBe(false))
 
     expect(result.current.series).toBeNull()
@@ -99,12 +99,80 @@ describe('useLeagueHistoryRanks', () => {
       }),
     )
 
-    const { result } = renderHook(() => useLeagueHistoryRanks('mlb'))
+    const { result } = renderHook(() => useLeagueHistoryRanks({ id: 'mlb' }))
     await waitFor(() => expect(result.current.isLoading).toBe(false))
 
     expect(result.current.error).toBeNull()
     expect(result.current.series?.points).toHaveLength(2)
     expect(result.current.series?.teams.map((t) => t.name)).toEqual(['Dodgers', 'Yankees'])
+  })
+
+  it('loads contests facts index and matchday standings paths', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn<(input: RequestInfo | URL) => Promise<unknown>>(async (input) => {
+        const url = String(input)
+        if (url.endsWith('contests/rpl-26-27/facts/index.json')) {
+          return jsonResponse({
+            contestId: 'rpl-26-27',
+            kind: 'facts',
+            factKind: 'standings',
+            grain: 'matchday',
+            count: 2,
+            first: '2026-08-09',
+            last: '2026-08-11',
+            days: ['2026-08-09', '2026-08-11'],
+            tours: [
+              {
+                tour: 3,
+                status: 'final',
+                slices: ['2026-08-09', '2026-08-11'],
+                latestDate: '2026-08-11',
+                latestFile: 'standings/tour-03/latest.json',
+              },
+            ],
+          })
+        }
+        if (url.endsWith('contests/rpl-26-27/participants.json')) {
+          return jsonResponse({
+            contestId: 'rpl-26-27',
+            participants: [{ id: 'zenit-st-petersburg', name: 'Zenit St Petersburg' }],
+          })
+        }
+        if (url.endsWith('contests/rpl-26-27/facts/standings/tour-03/2026-08-09.json')) {
+          return jsonResponse({
+            kind: 'standings',
+            contestId: 'rpl-26-27',
+            date: '2026-08-09',
+            metric: 'points',
+            rows: [{ participantId: 'zenit-st-petersburg', rank: 2 }],
+          })
+        }
+        if (url.endsWith('contests/rpl-26-27/facts/standings/tour-03/2026-08-11.json')) {
+          return jsonResponse({
+            kind: 'standings',
+            contestId: 'rpl-26-27',
+            date: '2026-08-11',
+            metric: 'points',
+            rows: [{ participantId: 'zenit-st-petersburg', rank: 1 }],
+          })
+        }
+        return errorResponse()
+      }),
+    )
+
+    const { result } = renderHook(() =>
+      useLeagueHistoryRanks({
+        id: 'rpl-26-27',
+        layout: 'contests',
+        contestPath: 'contests/rpl-26-27',
+      }),
+    )
+    await waitFor(() => expect(result.current.isLoading).toBe(false))
+
+    expect(result.current.error).toBeNull()
+    expect(result.current.series?.points).toHaveLength(2)
+    expect(result.current.series?.teams.map((t) => t.name)).toEqual(['Zenit St Petersburg'])
   })
 
   it('skips loading when league id is undefined', async () => {

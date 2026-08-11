@@ -104,6 +104,81 @@ describe('useLeague', () => {
     await waitFor(() => expect(result.current.isLoading).toBe(false))
 
     expect(result.current.loadError).toBeNull()
+    expect(result.current.league?.layout).toBe('legacy')
+    expect(result.current.league?.teams[0]?.standings).toEqual({
+      group: 'National League',
+      playoffSeed: 1,
+      played: 111,
+      wins: 69,
+      losses: 42,
+      winPercent: 0.6216216,
+    })
+  })
+
+  it('loads contests layout via predictions, facts, and participants', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn<(input: RequestInfo | URL) => Promise<unknown>>(async (input) => {
+        const url = String(input)
+        if (url.endsWith('leagues.json')) {
+          return jsonResponse([
+            {
+              id: 'mlb-world-series-26',
+              title: 'MLB World Series',
+              sport: 'baseball',
+              layout: 'contests',
+              contestPath: 'contests/mlb-world-series-26',
+              startDate: '2026-03-26',
+              endDate: '2026-11-01',
+              popularPriority: 130,
+            },
+          ])
+        }
+        if (url.endsWith('contests/mlb-world-series-26/predictions/latest.json')) {
+          return jsonResponse({
+            kind: 'prediction',
+            contestId: 'mlb-world-series-26',
+            date: '2026-08-11',
+            items: [{ participantId: 'milwaukee-brewers', probability: 18 }],
+          })
+        }
+        if (url.endsWith('contests/mlb-world-series-26/facts/latest.json')) {
+          return jsonResponse({
+            kind: 'standings',
+            contestId: 'mlb-world-series-26',
+            date: '2026-08-11',
+            metric: 'wins',
+            rows: [
+              {
+                participantId: 'milwaukee-brewers',
+                played: 111,
+                wins: 69,
+                losses: 42,
+                winPercent: 0.6216216,
+                playoffSeed: 1,
+                group: 'National League',
+              },
+            ],
+          })
+        }
+        if (url.endsWith('contests/mlb-world-series-26/participants.json')) {
+          return jsonResponse({
+            contestId: 'mlb-world-series-26',
+            participants: [{ id: 'milwaukee-brewers', name: 'Milwaukee Brewers' }],
+          })
+        }
+        return errorResponse(404)
+      }),
+    )
+
+    const { result } = renderHook(() => useLeague('mlb-world-series-26'))
+    await waitFor(() => expect(result.current.isLoading).toBe(false))
+
+    expect(result.current.loadError).toBeNull()
+    expect(result.current.league?.layout).toBe('contests')
+    expect(result.current.league?.contestPath).toBe('contests/mlb-world-series-26')
+    expect(result.current.league?.teams[0]?.id).toBe('milwaukee-brewers')
+    expect(result.current.league?.teams[0]?.name).toBe('Milwaukee Brewers')
     expect(result.current.league?.teams[0]?.standings).toEqual({
       group: 'National League',
       playoffSeed: 1,

@@ -39,6 +39,8 @@ export default function TournamentPage() {
           endDate={league.endDate}
           icon={league.icon}
           leagueId={league.id}
+          layout={league.layout}
+          contestPath={league.contestPath}
           showChart
         />
       ) : null}
