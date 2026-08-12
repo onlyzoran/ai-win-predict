@@ -9,7 +9,8 @@ import {
   DropdownMenuRadioItem,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
-import { sportIcons } from '@/lib/sportIcons'
+import { useSports } from '@/hooks/useSports'
+import { getSportIcon, type IconComponent } from '@/lib/sportIcons'
 import type { SortMode } from '@/types/sort'
 import type { Sport } from '@/types/sport'
 
@@ -30,14 +31,20 @@ export function SportFilter({
   onSearchChange,
   onSortChange,
 }: SportFilterProps) {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
+  const { sports: catalog } = useSports()
 
-  const sports: Array<{ id: Sport | 'all'; label: string; Icon?: (typeof sportIcons)[Sport] }> = [
+  function sportLabel(slug: string, apiLabel: string): string {
+    const key = `sports.${slug}`
+    return i18n.exists(key) ? t(key) : apiLabel
+  }
+
+  const sports: Array<{ id: Sport | 'all'; label: string; Icon?: IconComponent }> = [
     { id: 'all', label: t('sports.all') },
-    ...(Object.keys(sportIcons) as Sport[]).map((id) => ({
-      id,
-      label: t(`sports.${id}`),
-      Icon: sportIcons[id],
+    ...catalog.map((item) => ({
+      id: item.slug,
+      label: sportLabel(item.slug, item.label),
+      Icon: getSportIcon(item.iconKey),
     })),
   ]
 
